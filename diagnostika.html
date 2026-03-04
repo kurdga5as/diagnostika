@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Диагностика системы продаж — Якутск</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a1628;
+    --ink2: #1a2d4a;
+    --blue: #1a6fa8;
+    --sky: #2196f3;
+    --gold: #f5a623;
+    --gold2: #e8941a;
+    --light: #e8f4fd;
+    --pale: #f0f7ff;
+    --white: #ffffff;
+    --gray: #f4f7fa;
+    --muted: #7a8fa6;
+    --red: #e53935;
+    --green: #1b8a4e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Mulish', sans-serif;
+    background: var(--ink);
+    color: var(--white);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ── BG TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 20%, rgba(26,111,168,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 90% 80%, rgba(245,166,35,0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 60px 0 40px;
+    text-align: center;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(245,166,35,0.15);
+    border: 1px solid rgba(245,166,35,0.4);
+    color: var(--gold);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(26px, 6vw, 42px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--sky), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.7);
+    max-width: 480px;
+    margin: 0 auto 32px;
+    font-weight: 300;
+  }
+
+  .hero-stat {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat div {
+    text-align: center;
+  }
+
+  .hero-stat strong {
+    display: block;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .hero-stat span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+  }
+
+  .divider {
+    width: 1px;
+    background: rgba(255,255,255,0.1);
+    align-self: stretch;
+    min-height: 40px;
+  }
+
+  /* ── PAIN CARDS ── */
+  .pains {
+    padding: 20px 0 40px;
+  }
+
+  .pains-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .pain-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pain-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    transition: all 0.2s;
+  }
+
+  .pain-item:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(26,111,168,0.3);
+  }
+
+  .pain-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  /* ── CTA START ── */
+  .cta-start {
+    background: linear-gradient(135deg, rgba(26,111,168,0.3), rgba(26,111,168,0.1));
+    border: 1px solid rgba(26,111,168,0.4);
+    border-radius: 20px;
+    padding: 36px 28px;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .cta-start h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(18px, 4vw, 24px);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .cta-start p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--ink);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    padding: 16px 36px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    text-decoration: none;
+    box-shadow: 0 8px 32px rgba(245,166,35,0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(245,166,35,0.4);
+  }
+
+  .btn-primary:active { transform: translateY(0); }
+
+  .timer-note {
+    margin-top: 12px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ── QUIZ ── */
+  #quiz-section { display: none; }
+
+  .progress-wrap {
+    margin-bottom: 32px;
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .progress-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sky), var(--gold));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .question-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 32px 28px;
+    margin-bottom: 20px;
+  }
+
+  .q-number {
+    font-size: 11px;
+    color: var(--sky);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .q-text {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(15px, 3.5vw, 19px);
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 24px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option {
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .option:hover {
+    background: rgba(26,111,168,0.15);
+    border-color: rgba(26,111,168,0.5);
+    color: var(--white);
+  }
+
+  .option.selected {
+    background: rgba(26,111,168,0.25);
+    border-color: var(--sky);
+    color: var(--white);
+  }
+
+  .option-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2);
+    flex-shrink: 0;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .option.selected .option-dot {
+    background: var(--sky);
+    border-color: var(--sky);
+  }
+
+  .option.selected .option-dot::after {
+    content: '✓';
+    font-size: 11px;
+    color: white;
+  }
+
+  .btn-next {
+    width: 100%;
+    background: linear-gradient(135deg, var(--sky), var(--blue));
+    color: white;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .btn-next.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .btn-next.active:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(33,150,243,0.3);
+  }
+
+  /* ── CONTACT FORM ── */
+  #contact-section { display: none; }
+
+  .form-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 32px 28px;
+    margin-bottom: 20px;
+  }
+
+  .form-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .form-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 28px;
+    font-weight: 300;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .form-input {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-family: 'Mulish', sans-serif;
+    font-size: 15px;
+    color: white;
+    transition: all 0.2s;
+    outline: none;
+  }
+
+  .form-input::placeholder { color: rgba(255,255,255,0.25); }
+
+  .form-input:focus {
+    border-color: var(--sky);
+    background: rgba(33,150,243,0.08);
+  }
+
+  .btn-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--ink);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    padding: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 8px 32px rgba(245,166,35,0.25);
+    margin-top: 8px;
+  }
+
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(245,166,35,0.35);
+  }
+
+  .privacy {
+    text-align: center;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 12px;
+  }
+
+  /* ── RESULT ── */
+  #result-section { display: none; }
+
+  .result-card {
+    border-radius: 20px;
+    padding: 36px 28px;
+    margin-bottom: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .result-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(255,255,255,0.1) 20px,
+      rgba(255,255,255,0.1) 21px
+    );
+  }
+
+  .result-card.danger {
+    background: linear-gradient(135deg, rgba(229,57,53,0.3), rgba(229,57,53,0.1));
+    border: 1px solid rgba(229,57,53,0.4);
+  }
+
+  .result-card.warning {
+    background: linear-gradient(135deg, rgba(245,166,35,0.3), rgba(245,166,35,0.1));
+    border: 1px solid rgba(245,166,35,0.4);
+  }
+
+  .result-card.good {
+    background: linear-gradient(135deg, rgba(27,138,78,0.3), rgba(27,138,78,0.1));
+    border: 1px solid rgba(27,138,78,0.4);
+  }
+
+  .result-emoji { font-size: 48px; margin-bottom: 16px; }
+
+  .result-score {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .result-level {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+
+  .result-desc {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  .problems-list {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .problems-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+  }
+
+  .problem-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+  }
+
+  .problem-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .problem-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+
+  .offer-box {
+    background: linear-gradient(135deg, rgba(26,111,168,0.35), rgba(26,111,168,0.15));
+    border: 1px solid rgba(26,111,168,0.5);
+    border-radius: 20px;
+    padding: 32px 28px;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .offer-price {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .offer-old {
+    font-size: 14px;
+    color: rgba(255,255,255,0.35);
+    text-decoration: line-through;
+    margin-bottom: 12px;
+  }
+
+  .offer-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .offer-includes {
+    list-style: none;
+    text-align: left;
+    margin: 16px 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .offer-includes li {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .offer-includes li::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 20px 0 40px;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.2);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up { animation: fadeUp 0.5s ease forwards; }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 32px rgba(245,166,35,0.3); }
+    50% { box-shadow: 0 8px 48px rgba(245,166,35,0.5); }
+  }
+
+  .pulse { animation: pulse 2s ease-in-out infinite; }
+
+  .section-hidden { opacity: 0; transform: translateY(24px); }
+  .section-visible { animation: fadeUp 0.5s ease forwards; }
+
+  /* ── NICHE SCREEN ── */
+  #niche-screen { display: none; }
+
+  .niche-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(20px, 4vw, 28px);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .niche-sub {
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+  .niche-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .niche-card {
+    background: rgba(255,255,255,0.04);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+  }
+  .niche-card:hover {
+    background: rgba(26,111,168,0.2);
+    border-color: rgba(33,150,243,0.6);
+    transform: translateX(4px);
+  }
+  .niche-icon { font-size: 28px; flex-shrink: 0; }
+  .niche-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .niche-sub-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+  }
+  .niche-arrow {
+    margin-left: auto;
+    color: rgba(255,255,255,0.3);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<div id="hero-section">
+  <div class="wrap">
+    <div class="hero fade-up">
+      <div class="badge">Диагностика бизнеса · Якутск</div>
+      <h1>Где ваш бизнес<br><span>теряет деньги</span><br>прямо сейчас?</h1>
+      <p>Пройдите 5-минутный тест и узнайте — сколько выручки уходит из-за дыр в продажах, найме и управлении клиентами</p>
+
+      <div class="hero-stat">
+        <div>
+          <strong>от 30%</strong>
+          <span>выручки теряется<br>в типичном МСП</span>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <strong>5 мин</strong>
+          <span>время<br>на тест</span>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <strong>0 ₽</strong>
+          <span>стоимость<br>разбора</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pains fade-up" style="animation-delay:0.15s">
+      <div class="pains-title">Узнайте себя?</div>
+      <div class="pain-list">
+        <div class="pain-item"><span class="pain-icon">📉</span>Заявки есть, но до сделки доходит меньше половины</div>
+        <div class="pain-item"><span class="pain-icon">👥</span>Нанял сотрудника — не работает, уволил — потерял деньги</div>
+        <div class="pain-item"><span class="pain-icon">🔀</span>Клиенты теряются в мессенджерах и не перезваниваются</div>
+        <div class="pain-item"><span class="pain-icon">😓</span>Всё держится на тебе — уйдёшь на неделю и всё рухнет</div>
+      </div>
+    </div>
+
+    <div class="cta-start fade-up" style="animation-delay:0.25s">
+      <h2>Пройти тест за 5 минут</h2>
+      <p>6 вопросов под вашу нишу. Персональный разбор — где именно теряются деньги</p>
+      <button class="btn-primary pulse" onclick="startQuiz()">Начать диагностику →</button>
+      <div class="timer-note">⏱ Займёт около 5 минут · Без регистрации</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════ NICHE SELECT ═══════════════ -->
+<div id="niche-screen">
+  <div class="wrap" style="padding-top:48px; padding-bottom:40px;">
+    <div class="niche-title">Выберите вашу сферу бизнеса</div>
+    <div class="niche-sub">Вопросы будут адаптированы под вашу нишу — это займёт 4–5 минут</div>
+    <div class="niche-grid" id="niche-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ QUIZ ═══════════════ -->
+<div id="quiz-section">
+  <div class="wrap" style="padding-top:40px; padding-bottom:40px;">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-label" id="progress-text">Вопрос 1 из 6</span>
+        <span class="progress-label" id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="question-card" id="question-card">
+      <div class="q-number" id="q-number">ВОПРОС 1</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="q-options"></div>
+    </div>
+
+    <button class="btn-next" id="btn-next" onclick="nextQuestion()">Следующий вопрос →</button>
+  </div>
+</div>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<div id="contact-section">
+  <div class="wrap" style="padding-top:40px; padding-bottom:40px;">
+    <div class="form-card">
+      <div class="result-emoji" style="text-align:center">🎯</div>
+      <div class="form-title" style="text-align:center">Тест пройден!</div>
+      <div class="form-sub" style="text-align:center">Оставьте контакты и получите персональный разбор — где конкретно теряются деньги в вашем бизнесе</div>
+
+      <div class="form-group">
+        <label class="form-label">Ваше имя</label>
+        <input type="text" class="form-input" id="inp-name" placeholder="Как вас зовут?">
+      </div>
+      <div class="form-group">
+        <label class="form-label">WhatsApp / Telegram</label>
+        <input type="tel" class="form-input" id="inp-phone" placeholder="+7 (914) ___ __ __">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Сфера бизнеса</label>
+        <input type="text" class="form-input" id="inp-biz" placeholder="Например: кафе, строительство, торговля...">
+      </div>
+
+      <button class="btn-submit" onclick="showResult()">Получить персональный разбор →</button>
+      <div class="privacy">🔒 Не передаём данные третьим лицам. Без спама.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ RESULT ═══════════════ -->
+<div id="result-section">
+  <div class="wrap" style="padding-top:40px; padding-bottom:40px;">
+    <div class="result-card" id="result-card">
+      <div class="result-emoji" id="result-emoji"></div>
+      <div class="result-score" id="result-score"></div>
+      <div class="result-level" id="result-level"></div>
+      <div class="result-desc" id="result-desc"></div>
+    </div>
+
+    <div class="problems-list" id="problems-list">
+      <div class="problems-title">Найденные проблемы</div>
+      <div id="problems-content"></div>
+    </div>
+
+    <div class="offer-box">
+      <div class="offer-title">Стратегическая сессия</div>
+      <p style="font-size:13px; color:rgba(255,255,255,0.6); font-weight:300; margin-bottom:4px">Встреча 60–90 минут. Вы получите:</p>
+      <ul class="offer-includes">
+        <li>Полный аудит воронки продаж и точек потери клиентов</li>
+        <li>Оценку системы найма и качества вашей команды</li>
+        <li>Анализ CRM или причин её отсутствия</li>
+        <li>Отчёт: 3 главные проблемы + конкретный план исправления</li>
+        <li>Расчёт — сколько денег теряется прямо сейчас</li>
+      </ul>
+      <a href="https://wa.me/79248777713" class="btn-primary pulse" style="display:inline-block">
+        Записаться на сессию →
+      </a>
+      <div class="timer-note" style="margin-top:12px">📅 Беру 2–3 компании в месяц. Осталось <strong style="color:var(--gold)">2 места</strong></div>
+    </div>
+
+    <div class="footer">
+      Консалтинг для малого и среднего бизнеса · Якутск · 2026
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// НИШИ
+// ═══════════════════════════════════════════════
+const niches = [
+  { id: 'retail',   icon: '🛍️', label: 'Розничная торговля',        sub: 'магазины, маркетплейсы, интернет-магазины' },
+  { id: 'horeca',   icon: '🍽️', label: 'HoReCa',                    sub: 'кафе, рестораны, доставка еды, фастфуд' },
+  { id: 'services', icon: '⚡',  label: 'Услуги (быстрый цикл)',      sub: 'клиника, салон, автосервис, ремонт, фитнес' },
+  { id: 'b2b',      icon: '🏗️', label: 'Услуги (длинный цикл)',      sub: 'строительство, B2B, проекты, интеграции' },
+];
+
+// ═══════════════════════════════════════════════
+// ВОПРОСЫ ПО НИШАМ (8 вопросов в каждой ветке)
+// ═══════════════════════════════════════════════
+const branchQuestions = {
+
+  retail: [
+    {
+      text: "Вы точно знаете — сколько заявок и покупателей пришло за последние 30 дней и какой процент из них совершил покупку?",
+      options: ["Да, веду точную аналитику по каждому каналу продаж","Примерно знаю — но точных цифр нет","Считаем выручку, конверсию не отслеживаем","Работаем по ощущениям — деньги есть и ладно"],
+      scores: [0,2,3,4],
+      problems: [null,"Без точной конверсии невозможно понять где именно уходят покупатели","Выручка без конверсии — вы управляете результатом, но не процессом","Бизнес без аналитики: не знаете что работает, что нет — деньги на рекламу тратятся вслепую"]
+    },
+    {
+      text: "Вы знаете маржинальность каждой товарной группы — какие позиции зарабатывают, а какие тянут вниз?",
+      options: ["Да, веду ABC-анализ — знаю топ-20% товаров которые дают 80% прибыли","Примерно знаю топ-товары, точно не считал","Знаю что хорошо продаётся, маржу не анализирую","Продаём всё подряд — не разбирали"],
+      scores: [0,1,3,4],
+      problems: [null,"Нет точного учёта маржинальности — часть товаров может работать в минус незаметно","Оборот без прибыльности: можно много продавать и мало зарабатывать","Торговля без аналитики по марже — вы не управляете прибылью, только оборотом"]
+    },
+    {
+      text: "Какой процент покупателей возвращается к вам повторно в течение 3 месяцев — и есть ли система чтобы их вернуть?",
+      options: ["Больше 40% — есть CRM, программа лояльности, работаем с базой","20–40% — возвращаются, но системно не работаем","Меньше 20% — в основном разовые покупки","Не считаем — даже не знаем этих людей в лицо"],
+      scores: [0,1,3,4],
+      problems: [null,"Резерв роста: повышение возврата с 30% до 50% увеличивает выручку без затрат на рекламу","Низкий возврат = постоянная гонка за новыми клиентами. Это в 5–7 раз дороже удержания","Без базы повторных клиентов каждый месяц начинается с нуля"]
+    },
+    {
+      text: "Есть ли у ваших продавцов стандарты допродажи — предлагают ли сопутствующий товар каждому покупателю?",
+      options: ["Да, скрипты и KPI на средний чек — контролируем регулярно","Стараются, но стабильности нет — зависит от продавца","Редко — только если сам покупатель спросит","Нет — продавец просто отпускает товар по запросу"],
+      scores: [0,1,3,4],
+      problems: [null,"Непостоянная допродажа — средний чек нестабилен и зависит от настроения сотрудника","Без допродаж вы оставляете 15–30% выручки на столе при каждой продаже","Отсутствие допродаж: самый простой способ поднять выручку на 20% — не используется"]
+    },
+    {
+      text: "Как вы управляете остатками — бывает ли что нужного товара нет или деньги заморожены в неликвиде?",
+      options: ["Есть система автозаказа — дефицита и излишков почти нет","Слежу вручную, стараюсь держать баланс","Периодически: то дефицит, то склад забит залежавшимся","Постоянная проблема — деньги в остатках или теряем продажи из-за нехватки"],
+      scores: [0,1,3,4],
+      problems: [null,"Ручное управление остатками — риск ошибок при росте ассортимента и сезонных скачках","Дефицит и излишки одновременно = замороженные деньги + потерянные продажи","Критично: неликвид на складе не работает, дефицит отправляет клиентов к конкурентам"]
+    },
+    {
+      text: "Как покупатели узнают о ваших акциях и новинках — и насколько это системно работает?",
+      options: ["Есть база клиентов, делаем рассылки и считаем конверсию","Публикуем в соцсетях, иногда рассылка","Вешаем объявления в точке и надеемся на поток","Никак системно — клиенты узнают случайно или от знакомых"],
+      scores: [0,1,3,4],
+      problems: [null,"Соцсети без базы — охват ограничен. Рассылка по базе конвертирует в 5–10 раз лучше","Реклама только внутри точки — вы зависите от проходимости, не управляете потоком","Отсутствие коммуникации: каждая акция работает только на случайных, а не на лояльных"]
+    },
+    {
+      text: "Если ваш лучший продавец уволится завтра — что произойдёт с выручкой и клиентской базой?",
+      options: ["Ничего критичного — есть стандарты, другие справятся","Просядем на 10–20%, восстановимся за месяц","Потеряем 30–50% — он держит ключевых клиентов","Всё рухнет — продажи завязаны на одном человеке"],
+      scores: [0,1,3,4],
+      problems: [null,"Небольшая зависимость — стоит зафиксировать процессы пока не стало хуже","Опасная концентрация: один уход = потеря трети выручки","Критично: бизнес заложник одного человека — это системная уязвимость"]
+    },
+    {
+      text: "Когда вы последний раз анализировали — почему покупатели уходят к конкурентам, не купив у вас?",
+      options: ["Регулярно: есть система сбора обратной связи и анализ отказов","Иногда спрашиваем у покупателей — системно не ведём","Редко — узнаём случайно или от знакомых","Никогда не анализировали причины потерь"],
+      scores: [0,1,3,4],
+      problems: [null,"Несистемный анализ отказов — вы устраняете симптомы, не зная причины","Без понимания причин потерь вы не можете улучшить конверсию — только гадать","Не знаете почему уходят клиенты = не можете их удержать. Конкуренты знают ваши слабые места лучше вас"]
+    }
+  ],
+
+  horeca: [
+    {
+      text: "Вы знаете food cost каждого блюда в меню — и какие позиции реально зарабатывают, а какие работают в минус?",
+      options: ["Да, есть расчёт по каждой позиции, меню оптимизировано","Считал давно — сейчас примерно знаю","Знаю что популярно, себестоимость не считал тщательно","Цены ставлю интуитивно или смотрю на конкурентов"],
+      scores: [0,1,3,4],
+      problems: [null,"Устаревший food cost: цены поставщиков выросли, а меню не пересмотрено — часть блюд в минус","Без food cost вы управляете выручкой, но не прибыльностью","Интуитивное ценообразование: можно продавать много и зарабатывать мало — самая частая ловушка в HoReCa"]
+    },
+    {
+      text: "Есть ли у вас база гостей и система чтобы они возвращались — или надеетесь только на проходимость?",
+      options: ["Да: база гостей, акции, считаем возвраты и средний чек","Соцсети ведём, но базы гостей нет","В основном сарафан и геосервисы — системно не работаем","Надеемся на поток — нет ничего системного"],
+      scores: [0,1,3,4],
+      problems: [null,"Без базы гостей каждый месяц привлечение с нуля — дорого и нестабильно","Соцсети без базы — охват без гарантированного возврата конкретных гостей","Зависимость от проходимости — один ТЦ меняет арендатора и трафик падает в ноль"]
+    },
+    {
+      text: "Сколько времени уходит от заказа до подачи блюда в час пик — и насколько это предсказуемо?",
+      options: ["Стандарт соблюдается — есть нормативы и контроль","Стараемся уложиться, в пик иногда задерживаемся","В пик задержки 20–40 минут — гости нервничают","Хаос в пик — время непредсказуемо, гости уходят"],
+      scores: [0,1,3,4],
+      problems: [null,"Непостоянное время подачи снижает удовлетворённость и вероятность повторного визита","Задержки в пик = потеря столиков, негативные отзывы, отток постоянных гостей","Хаос на кухне в пик — потеря выручки от незасевших столиков и разрушение репутации"]
+    },
+    {
+      text: "Как вы нанимаете официантов и поваров — и какова реальная текучка персонала за последний год?",
+      options: ["Есть профиль, адаптация, текучка менее 30% в год","Нанимаем по объявлению, текучка умеренная","Постоянный поиск — люди уходят через 1–3 месяца","Катастрофа — работаем кем придётся, вечно не хватает"],
+      scores: [0,1,3,4],
+      problems: [null,"Умеренная текучка: каждый новый сотрудник стоит 1–2 его зарплаты на обучение","Высокая текучка: постоянный найм отнимает время, качество сервиса нестабильно","Кадровый кризис в режиме нон-стоп — это системная проблема качества и выручки"]
+    },
+    {
+      text: "Отслеживаете ли вы отзывы на картах и агрегаторах — и есть ли система ответов на негатив?",
+      options: ["Мониторим ежедневно, отвечаем в течение часа","Смотрим иногда — отвечаем не всегда","Редко проверяем — узнаём о плохих отзывах случайно","Не следим — нет времени"],
+      scores: [0,1,3,4],
+      problems: [null,"Нерегулярный мониторинг: один неотвеченный негатив отпугивает 10–15 потенциальных гостей","Негатив без ответа — публичная потеря репутации, конкуренты не дремлют","Рейтинг ниже 4.3 снижает поток на 25–40% по данным геосервисов"]
+    },
+    {
+      text: "Есть ли у официантов система допродаж — предлагают ли десерты, напитки и дополнения к каждому заказу?",
+      options: ["Да, скрипты и KPI на средний чек — работает стабильно","Стараются, но не всегда и не все","Только если гость сам спросит","Нет — официант просто принимает заказ"],
+      scores: [0,1,3,4],
+      problems: [null,"Непостоянные допродажи — средний чек зависит от конкретного официанта","Без системы допродаж теряете 20–35% от потенциального среднего чека каждого стола","Официант как разносчик еды — упущенная выручка без единого дополнительного гостя"]
+    },
+    {
+      text: "Вы знаете — в какие часы и дни у вас пик и спад, и есть ли план как заполнять провальные слоты?",
+      options: ["Да: есть аналитика по времени, акции и мероприятия на спад","Примерно знаю пики, но системно не работаю со спадом","Вижу что бывает пусто, но не знаю как это исправить","Не анализирую — работаем одинаково всегда"],
+      scores: [0,1,3,4],
+      problems: [null,"Знаете спад — но нет плана. Пустые столики в провальные часы = постоянные потери","Видите проблему, не решаете: конкурент рядом уже придумал happy hour или бизнес-ланч","Без аналитики по времени невозможно управлять загрузкой и ФОТ"]
+    },
+    {
+      text: "Если вы не выйдете в заведение 2 недели — всё будет работать так же или начнётся хаос?",
+      options: ["Всё в порядке — есть управляющий, процессы и стандарты","Небольшие сбои, но в целом справятся","Серьёзные проблемы — многое держится на мне лично","Всё остановится — я незаменим в операционке"],
+      scores: [0,1,3,4],
+      problems: [null,"Частичная зависимость — риск при болезни или отпуске уже существует","Сильная зависимость: вы не владелец бизнеса — вы управляющий без зарплаты","Критично: бизнес без владельца не работает — невозможно открыть второе заведение или продать"]
+    }
+  ],
+
+  services: [
+    {
+      text: "Сколько времени проходит от первого обращения клиента до его записи на услугу?",
+      options: ["Записываем сразу — есть автоматическая онлайн-запись","Менеджер перезванивает в течение 15–30 минут","Перезваниваем в течение дня, иногда позже","Как получается — клиент ждёт или напоминает сам"],
+      scores: [0,1,3,4],
+      problems: [null,"30 минут на запись — уже риск: 60% клиентов записываются к тому кто ответил первым","Ответ позже дня: в быстрых услугах клиент уже записался к конкуренту","Хаотичная запись — потеря клиентов которых вы уже привлекли, деньги на рекламу выброшены"]
+    },
+    {
+      text: "Что происходит после визита клиента — вы как-то поддерживаете с ним контакт до следующего раза?",
+      options: ["Да — автоматические напоминания, опросы, повторные приглашения","Иногда пишем или звоним — несистемно","Клиент сам возвращается когда нужно","Никак — обслужили и всё"],
+      scores: [0,1,3,4],
+      problems: [null,"Несистемный контакт: большинство уходят к конкурентам между визитами просто потому что забыли","70% клиентов вернулись бы если бы их пригласили — вы не приглашаете","Стоимость нового клиента в 5–7 раз выше удержания старого — вы платите больше чем нужно"]
+    },
+    {
+      text: "Ваши мастера или специалисты продают дополнительные услуги прямо на приёме — или только делают то что просили?",
+      options: ["Обучены и предлагают регулярно — есть KPI на допродажи","Иногда по своей инициативе — нестабильно","Только если клиент сам спросит","Не продают — это не их задача"],
+      scores: [0,1,3,4],
+      problems: [null,"Допродажи без системы — выручка нестабильна и зависит от настроения специалиста","Упущенные допродажи: каждый клиент на приёме — возможность увеличить чек на 30–50%","Специалист не продаёт: самый дорогой момент контакта с клиентом используется на 30%"]
+    },
+    {
+      text: "Если ваш лучший мастер уволится завтра — сколько клиентов уйдёт вместе с ним?",
+      options: ["Почти никто — клиенты привязаны к бренду, не к человеку","Небольшая часть — 10–20% его записей","Половина — он ведёт 'своих' клиентов","Большинство уйдёт — клиенты идут именно к нему"],
+      scores: [0,1,3,4],
+      problems: [null,"Умеренная привязка к специалисту — стоит усилить привязку клиентов к бренду","Опасная концентрация: специалист держит базу — это риск потери выручки в любой момент","Критично: бизнес заложник мастера. Уйдёт — заберёт клиентов. Это не бизнес, это аренда его репутации"]
+    },
+    {
+      text: "Заполнена ли ваша запись на ближайшие 2 недели — или есть пустые окна которые никто не занял?",
+      options: ["Запись заполнена на 85–100% — иногда лист ожидания","70–85% загрузки — нормально","Меньше 70% — много пустых окон","Загрузка непредсказуема — то пусто то аврал"],
+      scores: [0,1,3,4],
+      problems: [null,"Загрузка 70–85%: заполнение пустых окон через работу с базой даст +15–20% выручки","Пустые окна = потерянная выручка навсегда. Час простоя специалиста не вернуть","Непредсказуемая загрузка — нельзя планировать, нельзя нанимать, нельзя расти"]
+    },
+    {
+      text: "Как часто клиенты оставляют отзывы — и просите ли вы их об этом целенаправленно после каждого визита?",
+      options: ["Да, просим каждого автоматически — рейтинг высокий","Просим иногда — кто сам захочет","Отзывы пишут редко, в основном недовольные","Не просим — случайные отзывы"],
+      scores: [0,1,3,4],
+      problems: [null,"Несистемный сбор: довольные молчат, недовольные пишут — рейтинг искажён в худшую сторону","Редкие отзывы = низкий рейтинг на картах = меньше новых клиентов из органики","Без отзывов вы теряете 40–60% клиентов которые гуглят перед выбором специалиста"]
+    },
+    {
+      text: "Как вы нанимаете специалистов — и какова текучка за последний год?",
+      options: ["Есть чёткий профиль, тест и онбординг — текучка менее 30%","Нанимаем по резюме и пробному дню — текучка умеренная","Постоянно ищем — люди уходят через 2–4 месяца","Главная боль: либо не найти, либо быстро теряем"],
+      scores: [0,1,3,4],
+      problems: [null,"Умеренная текучка: каждый новый специалист стоит 1–3 месяца на выход на полную загрузку","Высокая текучка: постоянный найм = нестабильное качество и потеря наработанных клиентов","Системная проблема найма: без профиля и адаптации цикл будет повторяться бесконечно"]
+    },
+    {
+      text: "Знаете ли вы — какой клиент приносит больше всего денег при минимальных усилиях и как его привлечь больше?",
+      options: ["Да: знаю портрет идеального клиента и целенаправленно его привлекаю","Примерно понимаю, но системно не анализировал","Работаем со всеми кто приходит — не выбираем","Никогда не думал об этом — берём любые записи"],
+      scores: [0,2,3,4],
+      problems: [null,"Без чёткого портрета клиента реклама работает вполсилы — привлекаете всех, зарабатываете меньше","Работа со всеми подряд: распыление ресурсов и снижение средней маржи на 20–30%","Отсутствие фокуса: вы работаете много, зарабатываете меньше чем могли бы при том же объёме"]
+    }
+  ],
+
+  b2b: [
+    {
+      text: "Сколько активных сделок сейчас в работе — и где конкретно большинство из них 'зависает' без движения?",
+      options: ["Веду CRM: знаю статус каждой сделки и причину задержки","Помню в голове или веду таблицу — в целом контролирую","Теряю счёт — некоторые сделки просто затихают","Воронки нет — клиент либо купил либо исчез"],
+      scores: [0,1,3,4],
+      problems: [null,"Ручной учёт: при 10+ активных клиентах неизбежно что-то теряется между встречами","Потеря сделок из тишины: клиент думает — вы не напоминаете — он уходит к тому кто напомнил","Без воронки невозможно прогнозировать выручку и понимать где именно вы теряете деньги"]
+    },
+    {
+      text: "Как долго длится ваш средний цикл сделки — и что обычно тормозит переход к оплате?",
+      options: ["Знаю точно — узкие места выявлены и устранены","1–3 месяца, торможение на этапе согласования","3–6 месяцев, теряем клиентов на этапе КП","Непредсказуемо — каждая сделка как отдельная история"],
+      scores: [0,1,3,4],
+      problems: [null,"Торможение на согласовании: нет инструментов ускорения — ROI-расчёта, дедлайна, поэтапной оплаты","Потери на КП: коммерческое предложение не закрывает ключевые возражения клиента","Непредсказуемый цикл — невозможно планировать выручку, команду и загрузку"]
+    },
+    {
+      text: "Есть ли у вас система касаний с клиентом пока он 'думает' — или вы просто ждёте его ответа?",
+      options: ["Да: серия касаний с ценностью — кейсы, цифры, напоминания","Иногда пишем или звоним — несистемно","Отправили КП и ждём — не хотим быть навязчивыми","Ждём пока сам выйдет на связь"],
+      scores: [0,1,3,4],
+      problems: [null,"Несистемные касания: клиент рассматривает вас и конкурентов одновременно — побеждает активный","Страх навязчивости убивает продажи: 80% сделок закрываются после 5+ касаний","Пассивное ожидание в B2B — гарантия что победит тот кто настойчивее, а не тот кто лучше"]
+    },
+    {
+      text: "Вы считаете реальную рентабельность каждого проекта — знаете маржу после всех затрат: труд, подрядчики, накладные?",
+      options: ["Да, считаю P&L по каждому проекту до начала и после закрытия","Считаю укрупнённо — примерно знаю","Считаю выручку, реальную себестоимость не всегда","Смотрю что осталось на счету в конце месяца"],
+      scores: [0,1,3,4],
+      problems: [null,"Укрупнённый расчёт: перерасход на одном этапе может съесть всю маржу — вы узнаёте слишком поздно","Выручка без себестоимости: можно расти в обороте и падать в прибыли одновременно","Управление по остатку на счету — классическая ловушка: деньги сейчас, но проекты убыточные"]
+    },
+    {
+      text: "Какой процент клиентов возвращается с повторным заказом или рекомендует вас — и работаете ли вы с этим системно?",
+      options: ["Больше 50% — есть программа развития клиентов и реферальная система","20–50% — возвращаются, но системно не работаем","Меньше 20% — в основном разовые проекты","Не считали — каждый раз ищем новых"],
+      scores: [0,1,3,4],
+      problems: [null,"Есть база — но без системы развития вы недополучаете 30–40% выручки от существующих клиентов","Низкий возврат в B2B: привлечение нового клиента стоит в 7–10 раз дороже развития текущего","Без повторных продаж каждый месяц бежите за новыми вместо того чтобы растить тех кто уже доверяет"]
+    },
+    {
+      text: "Если у вас сейчас нет входящих лидов — есть ли чёткий план как привлечь новых клиентов за следующие 30 дней?",
+      options: ["Да: несколько каналов, план и бюджет — не зависим от одного источника","Есть пара идей, чёткого плана нет","Буду звонить по базе и ждать рекомендаций","Нет плана — надеюсь что кто-то обратится сам"],
+      scores: [0,1,3,4],
+      problems: [null,"Нет системы привлечения: зависимость от одного-двух каналов — уязвимая позиция","Реактивное привлечение: звонки без системы дают непредсказуемый результат","Отсутствие плана — это кризис выручки через 60–90 дней. В длинном цикле нужно сеять сейчас"]
+    },
+    {
+      text: "Как вы нанимаете менеджеров по продажам — и как долго они в среднем работают у вас?",
+      options: ["Есть профиль, система отбора и онбординг — работают больше года","Нанимаем по резюме и собеседованию — кто-то задерживается","Постоянно ищем — уходят через 3–6 месяцев","Главная боль: либо не могу найти, либо быстро теряю"],
+      scores: [0,1,3,4],
+      problems: [null,"Найм без системы: каждый новый менеджер в B2B выходит на результат 3–6 месяцев — текучка дорого стоит","Высокая текучка в продажах: вместе с менеджером уходят его клиенты и недозакрытые сделки","Системная проблема найма: без чёткого профиля и онбординга цикл будет повторяться"]
+    },
+    {
+      text: "Если вы лично перестанете вести переговоры и продавать — что произойдёт с потоком новых клиентов?",
+      options: ["Ничего — есть команда продаж которая работает без меня","Снизится на 20–30% — частично зависит от меня","Упадёт на 50–70% — я веду ключевые сделки лично","Всё остановится — я сам главный продавец в компании"],
+      scores: [0,1,3,4],
+      problems: [null,"Частичная зависимость от владельца в продажах — риск при загрузке или болезни","Сильная зависимость: вы — узкое горлышко роста. Нельзя масштабироваться пока продажи на вас","Критично: вы одновременно владелец, РОП и главный менеджер. Это потолок без выхода"]
+    }
+  ]
+};
+
+// ═══════════════════════════════════════════════
+// ЛОГИКА КВИЗА
+// ═══════════════════════════════════════════════
+let selectedNiche = null;
+let activeQuestions = [];
+let currentQ = 0;
+let answers = [];
+let totalScore = 0;
+
+function startQuiz() {
+  document.getElementById('hero-section').style.display = 'none';
+  const grid = document.getElementById('niche-grid');
+  grid.innerHTML = '';
+  niches.forEach(n => {
+    const card = document.createElement('div');
+    card.className = 'niche-card';
+    card.innerHTML = `<span class="niche-icon">${n.icon}</span><div><div class="niche-label">${n.label}</div><div class="niche-sub-label">${n.sub}</div></div><span class="niche-arrow">›</span>`;
+    card.onclick = () => selectNiche(n.id);
+    grid.appendChild(card);
+  });
+  const ns = document.getElementById('niche-screen');
+  ns.style.display = 'block';
+  ns.classList.add('section-visible');
+}
+
+function selectNiche(nicheId) {
+  selectedNiche = nicheId;
+  activeQuestions = branchQuestions[nicheId];
+  currentQ = 0; answers = []; totalScore = 0;
+  document.getElementById('niche-screen').style.display = 'none';
+  const quiz = document.getElementById('quiz-section');
+  quiz.style.display = 'block';
+  quiz.classList.add('section-visible');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = activeQuestions[currentQ];
+  const total = activeQuestions.length;
+  document.getElementById('q-number').textContent = `ВОПРОС ${currentQ + 1}`;
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('progress-text').textContent = `Вопрос ${currentQ + 1} из ${total}`;
+  const pct = Math.round((currentQ / total) * 100);
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+  const optContainer = document.getElementById('q-options');
+  optContainer.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = `<span class="option-dot"></span>${opt}`;
+    btn.onclick = () => selectOption(i);
+    optContainer.appendChild(btn);
+  });
+  document.getElementById('btn-next').classList.remove('active');
+  answers[currentQ] = null;
+  const isLast = currentQ === activeQuestions.length - 1;
+  document.getElementById('btn-next').textContent = isLast ? 'Узнать результат →' : 'Следующий вопрос →';
+}
+
+function selectOption(idx) {
+  answers[currentQ] = idx;
+  document.querySelectorAll('.option').forEach((o, i) => o.classList.toggle('selected', i === idx));
+  document.getElementById('btn-next').classList.add('active');
+}
+
+function nextQuestion() {
+  if (answers[currentQ] === null) return;
+  totalScore += activeQuestions[currentQ].scores[answers[currentQ]];
+  if (currentQ < activeQuestions.length - 1) {
+    currentQ++;
+    const card = document.getElementById('question-card');
+    card.style.opacity = '0'; card.style.transform = 'translateX(20px)';
+    setTimeout(() => {
+      renderQuestion();
+      card.style.transition = 'all 0.3s ease';
+      card.style.opacity = '1'; card.style.transform = 'translateX(0)';
+    }, 150);
+  } else {
+    document.getElementById('progress-pct').textContent = '100%';
+    document.getElementById('progress-fill').style.width = '100%';
+    document.getElementById('quiz-section').style.display = 'none';
+    const contact = document.getElementById('contact-section');
+    contact.style.display = 'block';
+    contact.classList.add('section-visible');
+  }
+}
+
+async function sendToTelegram(name, phone, biz, nicheName, score, problems) {
+  const token = '8325597426:AAEWfHdK4go-rQsYAIkNTHQk18UNqJSWvM0';
+  const chatId = '542360823';
+  const text = `\uD83D\uDD25 *Новая заявка с диагностики!*\n\n\uD83D\uDC64 Имя: ${name}\n\uD83D\uDCF1 Контакт: ${phone}\n\uD83C\uDFE2 Бизнес: ${biz}\n\uD83D\uDCCA Ниша: ${nicheName}\n\uD83D\uDCC9 Потери: −${score}%\n\n\u26A1 *Найденные проблемы:*\n${problems}`;
+  try {
+    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'Markdown' })
+    });
+  } catch(e) { console.log('TG error', e); }
+}
+
+function showResult() {
+  const name = document.getElementById('inp-name').value.trim();
+  const phone = document.getElementById('inp-phone').value.trim();
+  const biz = document.getElementById('inp-biz').value.trim() || 'не указано';
+  if (!name) { document.getElementById('inp-name').style.borderColor = '#e53935'; document.getElementById('inp-name').focus(); return; }
+  if (!phone) { document.getElementById('inp-phone').style.borderColor = '#e53935'; document.getElementById('inp-phone').focus(); return; }
+
+  document.getElementById('contact-section').style.display = 'none';
+  const result = document.getElementById('result-section');
+  result.style.display = 'block';
+  result.classList.add('section-visible');
+
+  const maxScore = activeQuestions.length * 4;
+  const pct = Math.round((totalScore / maxScore) * 100);
+  const nicheObj = niches.find(n => n.id === selectedNiche);
+  const nicheName = nicheObj ? nicheObj.label : '';
+
+  let level, emoji, desc, cardClass;
+  if (pct <= 20) {
+    level = "Система выстроена"; emoji = "\uD83C\uDFC6"; cardClass = "good";
+    desc = "У вас хорошая база. Критических дыр нет. Диагностика поможет найти скрытые резервы и масштабировать то что работает.";
+  } else if (pct <= 50) {
+    level = "Требует внимания"; emoji = "\u26A0\uFE0F"; cardClass = "warning";
+    desc = "Бизнес работает, но есть серьёзные точки потери. Оставив их без внимания — риск потерять 20–35% потенциальной выручки.";
+  } else {
+    level = "Критические потери"; emoji = "\uD83D\uDEA8"; cardClass = "danger";
+    desc = "В вашем бизнесе есть системные дыры. По нашей оценке — от 30 до 50% потенциальной выручки уходит в никуда прямо сейчас.";
+  }
+
+  document.getElementById('result-card').className = `result-card ${cardClass}`;
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-score').textContent = `\u2212${pct}%`;
+  document.getElementById('result-level').textContent = level;
+  document.getElementById('result-desc').textContent = desc;
+
+  const problemsList = activeQuestions.map((q, i) => q.problems[answers[i]] || null).filter(Boolean);
+  const problemsHtml = problemsList.map(p => `<div class="problem-item"><span class="problem-icon">\u26A1</span><span>${p}</span></div>`).join('');
+  if (problemsHtml) {
+    document.getElementById('problems-content').innerHTML = problemsHtml;
+  } else {
+    document.getElementById('problems-list').style.display = 'none';
+  }
+
+  const problemsText = problemsList.length ? problemsList.map(p => '\u2022 ' + p).join('\n') : 'Проблем не выявлено';
+  sendToTelegram(name, phone, biz, nicheName, pct, problemsText);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
