@@ -696,6 +696,18 @@
     flex-shrink: 0;
   }
 </style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=107197895', 'ym');
+    ym(107197895, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/107197895" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 
@@ -1151,12 +1163,18 @@ function nextQuestion() {
 async function sendToTelegram(name, phone, biz, nicheName, score, problems) {
   const token = '8325597426:AAEWfHdK4go-rQsYAIkNTHQk18UNqJSWvM0';
   const chatId = '542360823';
-  const text = `\uD83D\uDD25 *Новая заявка с диагностики!*\n\n\uD83D\uDC64 Имя: ${name}\n\uD83D\uDCF1 Контакт: ${phone}\n\uD83C\uDFE2 Бизнес: ${biz}\n\uD83D\uDCCA Ниша: ${nicheName}\n\uD83D\uDCC9 Потери: −${score}%\n\n\u26A1 *Найденные проблемы:*\n${problems}`;
+  const text = '🔥 Новая заявка с диагностики!\n\n'
+    + '👤 Имя: ' + name + '\n'
+    + '📱 Контакт: ' + phone + '\n'
+    + '🏢 Бизнес: ' + biz + '\n'
+    + '📊 Ниша: ' + nicheName + '\n'
+    + '📉 Потери: -' + score + '%\n\n'
+    + '⚡ Найденные проблемы:\n' + problems;
   try {
-    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    await fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'Markdown' })
+      body: JSON.stringify({ chat_id: chatId, text: text })
     });
   } catch(e) { console.log('TG error', e); }
 }
